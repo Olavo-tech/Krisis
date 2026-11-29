@@ -114,6 +114,12 @@ export function renderHome(box, page) {
     function persist() { store.set(roundKey, round); }
     if (!round || round.unit !== unit.key || round.finished) start();
 
+    const companion = createKri({ size: 64 });
+    function responseMood(correct) {
+      companion.setMood(correct ? 'happy' : 'focus');
+      return companion.el;
+    }
+
     function show() {
       if (round.hearts === 0) {
         paint(link('← Trilha', mapHref, 'learn-back'), title('Vamos tentar de novo?'),
@@ -142,7 +148,7 @@ export function renderHome(box, page) {
           data.completed[unit.key] ||= isoDay();
           if (cycle === latestCycle && itinerary().every(item => data.completed[item.key])) data.cycle = latestCycle + 1;
           save();
-          paint(title('Aula concluída!'), h('p', {}, unit.title), link('Continuar na trilha', '#/hoje'));
+          paint(h('div', { class: 'lesson-celebration' }, responseMood(true)), title('Aula concluída!'), h('p', {}, unit.title), link('Continuar na trilha', '#/hoje'));
         } else {
           round.cursor++; round.selected = null; persist(); show();
         }
@@ -153,12 +159,13 @@ export function renderHome(box, page) {
         h('p', { class: 'learn-subject' }, unit.title), title(q.prompt),
         h('details', { class: 'worked-example' }, h('summary', {}, 'Relembrar o tema'), h('p', {}, unit.text), unit.example ? h('p', {}, unit.example) : null),
         h('div', { class: 'learn-options' }, choices),
-        answered ? h('div', { class: 'learn-feedback', role: 'status' },
+        answered ? h('div', { class: 'learn-feedback answer-feedback', role: 'status' },
+          responseMood(round.selected === q.answer),
           h('b', {}, round.selected === q.answer ? 'Resposta certa!' : 'Resposta correta: ' + q.choices[q.answer]),
           h('p', {}, q.why), button(round.cursor + 1 === round.items.length ? 'Concluir aula' : 'Próxima questão', advance)) : null);
     }
     function showLastError(q) {
-      paint(title('Os três corações acabaram'), h('p', {}, 'Resposta correta: ' + q.choices[q.answer]),
+      paint(responseMood(false), title('Os três corações acabaram'), h('p', {}, 'Resposta correta: ' + q.choices[q.answer]),
         h('p', {}, q.why), button('Recomeçar com outras questões', () => { start(); show(); }), link('Voltar à trilha', mapHref, 'learn-back'));
     }
     show();

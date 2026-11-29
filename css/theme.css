@@ -266,3 +266,72 @@ kbd{margin-left:auto;font:700 .72rem 'Bricolage Grotesque',sans-serif;padding:.1
 .tuck-guide .kri{animation:tuck-arrives .55s ease-out both}
 .tuck-guide .learn-back{justify-self:center}.tuck-guide p{line-height:1.5}
 @keyframes tuck-arrives{from{opacity:0;transform:translateY(18px) rotate(-8deg)}to{opacity:1;transform:none}}
+
+/* The lakeside illustration is built from CSS shapes around the interactive Tuck. */
+.landing.quack {
+  max-width: 1190px; padding: 18px clamp(16px, 4vw, 55px) 60px;
+  color: #173f39; background: #fffdf5; border-radius: 24px;
+}
+.quack-nav, .quack-logo, .quack-login, .pond-cta { display: flex; align-items: center; }
+.quack-nav { justify-content: space-between; padding: 4px 0 20px; border-bottom: 1px solid #cfdcd0; }
+.quack-logo { gap: 12px; font-size: 1.65rem; letter-spacing: -.07em; font-weight: 800; color: inherit; text-decoration: none; }
+.quack-logo i { position: relative; display: block; width: 34px; height: 31px; border-radius: 55% 52% 40% 38%; background: #ffdb51; box-shadow: inset 0 -3px #e9af39; }
+.quack-logo i::before { content: ''; position: absolute; right: 6px; top: 8px; width: 4px; height: 5px; border-radius: 50%; background: #173f39; }
+.quack-logo i::after { content: ''; position: absolute; right: -5px; top: 15px; width: 13px; height: 6px; border-radius: 40% 80% 70% 70%; background: #dd772b; }
+.quack-login, .pond-cta { justify-content: center; gap: 12px; border-radius: 99px; font-weight: 750; }
+.quack-login { min-height: 44px; padding: 0 22px; color: #173f39; background: transparent; border: 1px solid #a2b9a8; }
+.pond-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(20px,5vw,70px); padding: clamp(32px,5vw,70px) 0; }
+.pond-copy h1 { font-size: clamp(3.3rem,7.5vw,6.6rem); line-height: .92; letter-spacing: -.08em; color: #163e38; }
+.pond-copy em { font-family: Georgia, serif; font-weight: 400; color: #327a60; letter-spacing: -.085em; }
+.pond-copy p { max-width: 37ch; font-size: 1.1rem; line-height: 1.55; margin: 24px 0; color: #476359; }
+.pond-cta { min-height: 50px; padding: 0 25px; border: 0; background: #164d40; color: white; box-shadow: 0 4px #092e29; }
+.pond-scene { isolation: isolate; overflow: hidden; position: relative; display: grid; place-items: center; aspect-ratio: 1.15; border-radius: 48% 48% 24px 24px; background: #cdebe1; }
+.pond-sun { position: absolute; top: 12%; right: 21%; width: 16%; aspect-ratio: 1; border-radius: 50%; background: #fff2af; box-shadow: 0 0 0 9px #ddefd7; }
+.pond-cloud { position: absolute; top: 22%; left: 19%; border-radius: 100px; width: 15%; height: 4%; background: #fffcdf; }
+.pond-cloud::before { content: ''; position: absolute; left: 25%; bottom: 20%; width: 50%; aspect-ratio: 1.4; border-radius: 50%; background: inherit; }
+.pond-hills, .pond-hills::before { position: absolute; width: 95%; height: 52%; background: #92bd91; border-radius: 50% 55% 0 0; bottom: 0; left: -22%; transform: rotate(12deg); }
+.pond-hills::before { content: ''; left: 65%; width: 110%; height: 110%; bottom: 18%; background: #75ac8b; transform: rotate(-32deg); z-index: -1; }
+.pond-water { position: absolute; bottom: 0; width: 100%; height: 32%; background: #63a99a; border-radius: 45% 0 0 0; }
+.pond-water::before, .pond-water::after { content: ''; position: absolute; top: 42%; left: 9%; width: 10%; height: 4px; background: #abd9c4; border-radius: 50%; box-shadow: 25px 12px #acd9c4; }
+.pond-water::after { left: 76%; top: 64%; width: 7%; }
+.pond-wave { position: relative; margin-top: 12%; display: grid; place-items: center; padding: 0; background: transparent; border: 0; border-radius: 40%; }
+.pond-wave .kri-bubble { bottom: 88%; }
+.quack-heading, .quack .land-how h2, .quack .land-faq h2 { color: #173f39; font-size: clamp(1.6rem,3vw,2.25rem); letter-spacing: -.05em; margin-bottom: 18px; }
+.quack .land-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.quack .tile { color: #173f39; padding: 20px; border: 1px solid #d1dbcd; background: #edf3e6; border-radius: 19px; box-shadow: none; }
+.quack .tile:nth-child(3n+2) { background: #fbefd4; }
+.quack .tile:nth-child(3n) { background: #e5efee; }
+.quack .tile h3 { margin-top: 9px; letter-spacing: -.035em; }
+.quack .tile p, .quack footer { color: #405c51; }
+.quack .land-faq details { background: #fffdf5; color: #173f39; border-color: #bdcdc0; }
+.learning .learn-primary { box-shadow: 0 3px 0 #aa9630; }
+.learning .learn-option { border-width: 2px; }
+.answer-feedback:not(:empty) { grid-template-columns: auto 1fr; align-items: center; }
+.answer-feedback > .kri { grid-row: span 2; }
+.answer-feedback > .learn-primary { grid-column: 1 / -1; }
+.lesson-celebration { width: fit-content; padding: 16px; background: #e2efcf; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pond-wave { animation: pond-arrive .6s cubic-bezier(.22,.8,.32,1) both; }
+  .pond-cta, .learn-option, .learn-primary { transition: transform .14s ease-out, box-shadow .14s ease-out; }
+  .pond-cta:active, .learn-primary:active, .learn-option:enabled:active { transform: translateY(3px); box-shadow: none; }
+  .answer-feedback, .lesson-celebration { animation: pond-arrive .32s ease-out; }
+  .answer-feedback .m-happy .k-all, .lesson-celebration .k-all { animation: tuck-leap .55s ease-out; }
+}
+@keyframes pond-arrive { from { opacity: 0; transform: translateY(10px); } }
+@keyframes tuck-leap { 18% { transform: scale(1.09,.9); } 48% { transform: translateY(-19px) rotate(-7deg); } 78% { transform: scale(1.04,.96); } }
+@media (max-width: 720px) {
+  .pond-hero { grid-template-columns: 1fr; gap: 24px; }
+  .pond-scene { aspect-ratio: 1.85; max-height: 290px; }
+  .pond-wave { margin-top: 0; }
+  .pond-wave .kri { width: clamp(110px,35vw,150px) !important; height: auto !important; }
+  .pond-copy p { margin: 16px 0; }
+  .quack .land-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 420px) {
+  .quack .land-grid { grid-template-columns: 1fr; }
+}
+.course-cover { background: #cdebe1; color: #183e35; }
+.course-cover::before { background: #ffefaa; border-color: #e4efd1; }
+.course-cover .learn-primary { background: #164d40; box-shadow: 0 3px #0c372d; }
+.course-scroll .next .unit-token { border-radius: 50%; background: #ffe16c; }
+.lesson-celebration { justify-self: start; }

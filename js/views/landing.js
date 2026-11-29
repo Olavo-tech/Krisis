@@ -1,31 +1,29 @@
-import { h, icon } from '../core.js';
+import { h } from '../core.js';
 import { ic } from '../icons.js';
-import { createKri, bindPoke, MASCOT } from '../mascot.js';
-import { sfx } from '../sfx.js';
+import { createKri, MASCOT } from '../mascot.js';
 
-const tile = (tone, pat, i, title, text) => h('div', { class: 'tile pat pat-' + pat + ' ' + tone }, ic(i, 26), h('h3', { style: 'font-weight:800' }, title), h('p', { style: 'font-weight:500' }, text));
-const fl = (cls, i, text) => h('div', { class: 'fl ' + cls }, ic(i, 16), text);
+const tile = (tone, pat, i, title, text) => h('article', { class: 'tile ' + tone }, ic(i, 26), h('h3', {}, title), h('p', {}, text));
 
 export function renderLanding({ onLogin, onSignup }) {
-  const kri = createKri({ size: 250 });
-  bindPoke(kri);
-  const kri2 = createKri({ size: 220 });
-  bindPoke(kri2);
-  const cta = h('button', { class: 'btn primary big', onclick: onSignup }, 'Começar grátis');
-  cta.addEventListener('mouseenter', () => { kri.setMood('happy', 1100); sfx.chirp('happy'); });
-
-  const desktop = h('div', { class: 'land-d' },
-    h('header', { class: 'land-top row', style: 'justify-content:space-between;padding:10px 14px;position:sticky;top:10px;z-index:20' },
-      h('a', { class: 'brand', href: '#' }, h('span', { class: 'brand-mark' }, 'E'), h('span', { class: 'brand-name' }, 'Eduquack')),
-      h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: onLogin }, 'Entrar'), h('button', { class: 'btn sm primary', onclick: onSignup }, 'Criar conta'))),
+  const tuck = createKri({ size: 208 });
+  const wave = h('button', { type: 'button', class: 'pond-wave', 'aria-label': 'Acenar para o Tuck',
+    onclick: () => { tuck.setMood('happy', 1100); tuck.say('Bora estudar?', 1600); } }, tuck.el);
+  return h('div', { class: 'landing quack' },
+    h('header', { class: 'quack-nav' },
+      h('a', { href: '#', class: 'quack-logo' }, h('i', { 'aria-hidden': 'true' }), 'eduquack'),
+      h('button', { class: 'quack-login', onclick: onLogin }, 'Entrar', ic('arrow', 16))),
     h('main', {},
-      h('section', { class: 'hero-l' },
-        h('div', { class: 'stack', style: 'gap:20px;align-items:flex-start' },
-          h('span', { class: 'sticker' }, 'oi, eu sou o ' + MASCOT + '!'),
-          h('h1', {}, 'Estude para o vestibular ', h('span', { class: 'hl' }, 'sem sair'), ' do Eduquack.'),
-          h('p', { class: 'lead', style: 'max-width:50ch' }, 'Jogue qualquer material e a IA organiza páginas, cartões e tarefas. Acompanhe prazos, revise e mantenha o foco com o ' + MASCOT + ' ao seu lado.'),
-          h('div', { class: 'row' }, cta, h('button', { class: 'btn big', onclick: onLogin }, 'Já tenho conta'))),
-        h('div', { class: 'stage' }, kri.el, fl('a', 'trophy', 'Missão cumprida +30 XP'), fl('b', 'calendar', 'Inscrição fecha em 12 dias'), fl('c', 'flame', 'Sequência de 7 dias'))),
+      h('section', { class: 'pond-hero' },
+        h('div', { class: 'pond-copy' },
+          h('h1', {}, 'Sua prova,', h('br'), h('em', {}, 'sua trilha.')),
+          h('p', {}, 'Escolha o vestibular ou concurso. O Tuck te acompanha em aulas curtas, da primeira questão à revisão.'),
+          h('button', { class: 'pond-cta', onclick: onSignup }, 'Criar minha trilha', ic('arrow', 20))),
+        h('div', { class: 'pond-scene' },
+          h('div', { class: 'pond-sun', 'aria-hidden': 'true' }),
+          h('div', { class: 'pond-cloud', 'aria-hidden': 'true' }),
+          h('div', { class: 'pond-hills', 'aria-hidden': 'true' }),
+          h('div', { class: 'pond-water', 'aria-hidden': 'true' }), wave)),
+      h('h2', { class: 'quack-heading' }, 'Seu espaço de estudo'),
       h('section', { class: 'land-grid', 'aria-label': 'Recursos' },
         tile('lime', 'dots', 'scan', 'Leia editais em segundos', 'Cole o link, o texto ou o PDF e receba datas, vagas, requisitos e pontos de atenção.'),
         tile('sky', 'stripes', 'book', 'Páginas como no Notion', 'Planos de estudo, resumos e cadernos de erros com blocos, listas e tarefas.'),
@@ -45,13 +43,4 @@ export function renderLanding({ onLogin, onSignup }) {
         h('details', {}, h('summary', {}, 'Quem é o ' + MASCOT + '?'), h('p', {}, 'O mascote do Eduquack. Ele acompanha seus estudos, comemora suas conquistas e dá dicas. Encontre o Tuck na trilha e no seu perfil.')),
         h('details', {}, h('summary', {}, 'Meus dados ficam seguros?'), h('p', {}, 'Cada conta só acessa os próprios dados, e você pode excluir sua conta quando quiser.')))),
     h('footer', { class: 'muted', style: 'margin-top:48px;font-weight:600' }, 'Eduquack · Confira sempre o documento oficial do edital.'));
-
-  const mobile = h('main', { class: 'land-m' },
-    h('section', { class: 'welcome-duck' }, h('b', {}, 'Eduquack'), kri2.el),
-    h('section', { class: 'welcome-copy' }, h('h1', {}, 'Sua prova, sua trilha.'),
-      h('p', {}, 'Escolha a prova e descubra por qual aula começar com o Tuck.'),
-      h('div', { class: 'wm-btns' }, h('button', { class: 'learn-primary', onclick: onSignup }, 'Criar minha trilha'),
-      h('button', { class: 'learn-back', onclick: onLogin }, 'Já tenho conta'))));
-
-  return h('div', { class: 'landing' }, desktop, mobile);
 }
